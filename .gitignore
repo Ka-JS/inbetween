@@ -1,0 +1,7 @@
+build/
+data/
+results/
+*.mp4
+*.mkv
+*.mov
+.vscode/
