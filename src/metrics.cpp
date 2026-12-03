@@ -16,8 +16,15 @@ double mse(const cv::Mat& ref, const cv::Mat& test){
 
 }
 
-
+// Peak signal-to-noise ratio
 double psnr(const cv::Mat& ref, const cv::Mat& test){
+    double m = mse(ref, test);
+    const int max = 255;
 
+    if (m == 0.0){
+        return INFINITY;
+    }
 
+    return (10*std::log10((max*max)/m));
+        
 }
