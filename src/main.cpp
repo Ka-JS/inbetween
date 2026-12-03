@@ -2,6 +2,14 @@
 #include <opencv2/opencv.hpp>
 #include "metrics.hpp"
 
+// Converts a BGR image to YUV and returns the Y (luma/brightness) channel
+cv::Mat luma(const cv::Mat& bgr) {
+    cv::Mat yuv;
+    cv::Mat brightness;
+    cv::cvtColor(bgr, yuv, cv::COLOR_BGR2YUV);
+    cv::extractChannel(yuv, brightness, 0);
+    return brightness;
+}
 
 int main(int argc, char** argv) {
     if (argc < 2) {
@@ -23,6 +31,14 @@ int main(int argc, char** argv) {
     cv::Mat frame;
     int n = 0;
     size_t frameBytes = 0;
+
+    //TESTING
+    cv::Mat first;
+    cap.read(first);
+    cv::Mat y = luma(first);
+    std::cout << "channels: " << y.channels() << "\n";
+    std::cout << "size: " << y.size() << "\n";
+
     while (cap.read(frame)) {
         n++;
         frameBytes = frame.total() * frame.elemSize();  //pixels * bytes per pixel
