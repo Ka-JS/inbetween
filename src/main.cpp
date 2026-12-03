@@ -1,8 +1,13 @@
 #include <iostream>
 #include <opencv2/opencv.hpp>
+#include "metrics.hpp"
 
 
 int main(int argc, char** argv) {
+    cv::Mat ref  = (cv::Mat_<uchar>(2, 3) << 10, 20, 30, 40, 50, 60);
+    cv::Mat test = (cv::Mat_<uchar>(2, 3) << 12, 20, 30, 40, 45, 60);
+    std::cout << "mse: " << mse(ref, test) << "\n";
+
     if (argc < 2) {
         std::cerr << "usage: inbetween <video>\n";
         return 1;

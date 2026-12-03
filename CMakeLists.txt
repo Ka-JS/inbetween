@@ -10,6 +10,6 @@ endif()
 
 find_package(OpenCV REQUIRED core imgproc videoio highgui)
 
-add_executable(inbetween src/main.cpp)
+add_executable(inbetween src/main.cpp src/metrics.cpp)
 target_link_libraries(inbetween PRIVATE ${OpenCV_LIBS})
 target_compile_options(inbetween PRIVATE -Wall -Wextra)
