@@ -12,9 +12,9 @@ WIP :)
 
 - [x] Project setup, reading video
 - [x] MSE / PSNR on luma
+- [x] Load all frames as luma
 
 **Test harness and baselines**
-- [ ] Load all frames as luma
 - [ ] Split into kept / dropped frames
 - [ ] Repeat baseline
 - [ ] PSNR for each guess vs the real frame

@@ -1,6 +1,8 @@
 #include <iostream>
 #include <opencv2/opencv.hpp>
 #include "metrics.hpp"
+#include <vector>
+#include <string>
 
 // Converts a BGR image to YUV and returns the Y (luma/brightness) channel
 cv::Mat luma(const cv::Mat& bgr) {
@@ -11,41 +13,41 @@ cv::Mat luma(const cv::Mat& bgr) {
     return brightness;
 }
 
+// Reads every frame of a video as luma
+std::vector<cv::Mat> loadLuma(const std::string& path) {
+    std::vector<cv::Mat> frames;
+    cv::Mat frame;
+    cv::VideoCapture cap(path);
+    if (!cap.isOpened()) {
+        return {};
+    }
+
+    while (cap.read(frame)) {
+        frames.push_back(luma(frame));
+    }
+    
+    return frames;
+}
+
 int main(int argc, char** argv) {
     if (argc < 2) {
         std::cerr << "usage: inbetween <video>\n";
         return 1;
     }
+    
+    std::vector<cv::Mat> lumaFrames = loadLuma(argv[1]);
 
-    cv::VideoCapture cap(argv[1]);
-    if (!cap.isOpened()) {
+    if (lumaFrames.empty()){
         std::cerr << "can't open " << argv[1] << "\n";
         return 1;
+    } else {
+        std::cout << lumaFrames.size() << "\n";
     }
 
-    int w = (int)cap.get(cv::CAP_PROP_FRAME_WIDTH);
-    int h = (int)cap.get(cv::CAP_PROP_FRAME_HEIGHT);
-    double fps = cap.get(cv::CAP_PROP_FPS);
 
-    //count real frames
-    cv::Mat frame;
-    int n = 0;
-    size_t frameBytes = 0;
+    // TODO: load all frames as luma
+    // TODO: split into kept (even) and dropped (odd)
+    // TODO: guess each dropped frame with repeat
+    // TODO: psnr each guess vs real, print avg + worst
 
-    //TESTING
-    cv::Mat first;
-    cap.read(first);
-    cv::Mat y = luma(first);
-    std::cout << "channels: " << y.channels() << "\n";
-    std::cout << "size: " << y.size() << "\n";
-
-    while (cap.read(frame)) {
-        n++;
-        frameBytes = frame.total() * frame.elemSize();  //pixels * bytes per pixel
-    }
-
-    std::cout << w << "x" << h << " @ " << fps << " fps, " << n << " frames\n";
-    std::cout << "raw frame: " << frameBytes << " bytes\n";
-    std::cout << "raw total: " << frameBytes * n / (1024 * 1024) << " MB\n";
-    return 0;
 }
