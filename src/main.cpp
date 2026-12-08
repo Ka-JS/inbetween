@@ -3,6 +3,9 @@
 #include "metrics.hpp"
 #include <vector>
 #include <string>
+#include <algorithm>
+#include <limits>
+
 
 // Converts a BGR image to YUV and returns the Y (luma/brightness) channel
 cv::Mat luma(const cv::Mat& bgr) {
@@ -12,6 +15,7 @@ cv::Mat luma(const cv::Mat& bgr) {
     cv::extractChannel(yuv, brightness, 0);
     return brightness;
 }
+
 
 // Reads every frame of a video as luma
 std::vector<cv::Mat> loadLuma(const std::string& path) {
@@ -29,20 +33,25 @@ std::vector<cv::Mat> loadLuma(const std::string& path) {
     return frames;
 }
 
+
+
 int main(int argc, char** argv) {
     if (argc < 2) {
         std::cerr << "usage: inbetween <video>\n";
         return 1;
     }
 
+
+    // Turn video frames into luma frames, handle no path error
     std::vector<cv::Mat> lumaFrames = loadLuma(argv[1]);
 
     if (lumaFrames.empty()){
         std::cerr << "can't open " << argv[1] << "\n";
         return 1;
-    } else {
-        std::cout << lumaFrames.size() << "\n";
     }
+
+    std::cout << lumaFrames.size() << "\n";
+
 
     // Split into kept (even = input) and dropped (odd = answers)
     std::vector<cv::Mat> kept;
@@ -68,8 +77,22 @@ int main(int argc, char** argv) {
     std::cout << guesses.size() << "\n";
 
 
+    // PSNR each guess vs real, print avg + worst
+    // TODO: identical frames give inf psnr, breaks average
+    double lowest = std::numeric_limits<double>::infinity();
+    double sum = 0.0;
 
-    // TODO: psnr each guess vs real, print avg + worst
+    for (size_t k = 0; k < dropped.size(); k++) {
+        double score = psnr(dropped[k], guesses[k]);
+        if(lowest > score){
+            lowest = score;
+        }
+        sum += score;
+    }
+    double average = sum/dropped.size();
+
+    std::cout << "repeat: avg " << average << " dB, worst " << lowest << " dB\n";
+    
 
     return 0;
 }
