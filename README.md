@@ -14,9 +14,9 @@ WIP :)
 - [x] MSE / PSNR on luma
 - [x] Load all frames as luma
 - [x] Split into kept / dropped frames
+- [x] Repeat baseline
 
 **Test harness and baselines**
-- [ ] Repeat baseline
 - [ ] PSNR for each guess vs the real frame
 - [ ] Blend baseline
 - [ ] Pick method from command line

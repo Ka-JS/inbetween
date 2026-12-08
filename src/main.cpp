@@ -34,7 +34,7 @@ int main(int argc, char** argv) {
         std::cerr << "usage: inbetween <video>\n";
         return 1;
     }
-    
+
     std::vector<cv::Mat> lumaFrames = loadLuma(argv[1]);
 
     if (lumaFrames.empty()){
@@ -44,7 +44,7 @@ int main(int argc, char** argv) {
         std::cout << lumaFrames.size() << "\n";
     }
 
-    // split into kept (even = input) and dropped (odd = answers)
+    // Split into kept (even = input) and dropped (odd = answers)
     std::vector<cv::Mat> kept;
     std::vector<cv::Mat> dropped;
 
@@ -60,7 +60,12 @@ int main(int argc, char** argv) {
     std::cout << "dropped: " << dropped.size() << "\n";
 
 
-    // TODO: guess each dropped frame with repeat
+    // Guess each dropped frame with repeat
+    std::vector<cv::Mat> guesses;
+    for (size_t k = 0; k < dropped.size(); k++) {
+        guesses.push_back(kept[k].clone()); //clone() to produces a new frame (make timing fair later)
+    }
+    std::cout << guesses.size() << "\n";
 
 
 
