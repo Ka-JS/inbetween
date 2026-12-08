@@ -44,10 +44,27 @@ int main(int argc, char** argv) {
         std::cout << lumaFrames.size() << "\n";
     }
 
+    // split into kept (even = input) and dropped (odd = answers)
+    std::vector<cv::Mat> kept;
+    std::vector<cv::Mat> dropped;
 
-    // TODO: load all frames as luma
-    // TODO: split into kept (even) and dropped (odd)
+    for (size_t i = 0; i < lumaFrames.size(); i++) {
+        if (i % 2 == 0) {
+            kept.push_back(lumaFrames[i]);
+        } else if (i + 1 < lumaFrames.size()) { //blend method needs both neighbours
+            dropped.push_back(lumaFrames[i]);
+        }
+    }
+
+    std::cout << "kept: " << kept.size() << "\n";
+    std::cout << "dropped: " << dropped.size() << "\n";
+
+
     // TODO: guess each dropped frame with repeat
+
+
+
     // TODO: psnr each guess vs real, print avg + worst
 
+    return 0;
 }
